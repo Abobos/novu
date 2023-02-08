@@ -14,8 +14,8 @@
   "keywords": [],
   "scripts": {
     "prebuild": "rimraf build",
-    "build": "run-p build:*",
-    "build:main": "tsc -p tsconfig.json",
+    "build": "node init && run-p build:*",
+    "build:main": "node init && tsc -p tsconfig.json",
     "fix": "run-s fix:*",
     "fix:prettier": "prettier \"src/**/*.ts\" --write",
     "fix:lint": "eslint src --ext .ts --fix",
@@ -84,9 +84,9 @@
     "rimraf": "^3.0.2",
     "sinon": "^9.2.4",
     "ts-jest": "^27.0.5",
-    "ts-node": "^9.0.0",
+    "ts-node": "~10.9.1",
     "typedoc": "^0.23.0",
-    "typescript": "4.6.2"
+    "typescript": "4.9.5"
   },
   "files": [
     "build/main",
