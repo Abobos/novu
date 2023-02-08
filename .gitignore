@@ -95,8 +95,8 @@ fabric.properties
 # Module directory
 .terraform/
 
-.env
 docker/.env
 .vercel
 
 .pnpm-store/
+config.bat

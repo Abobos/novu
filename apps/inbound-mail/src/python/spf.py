@@ -1940,6 +1940,8 @@ DNS.DiscoverNameServers() # Fails on Mac OS X? Add domain to /etc/resolv.conf
 
 if __name__ == '__main__':
     import getopt
+import utils.transport
+import utils.session
     try:
        opts,argv = getopt.getopt(sys.argv[1:],"hv",["help","verbose"])
     except getopt.GetoptError as err:

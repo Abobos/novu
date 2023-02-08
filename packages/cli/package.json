@@ -4,17 +4,17 @@
   "description": "On-Boarding Cli",
   "main": "index.js",
   "scripts": {
-    "build:post": "cross-env mkdir dist/constants/dashboard && cp-cli src/constants/dashboard/index.html dist/constants/dashboard/index.html",
+    "build:post": "node init && cross-env mkdir dist/constants/dashboard && cp-cli src/constants/dashboard/index.html dist/constants/dashboard/index.html",
     "prebuild": "rimraf dist",
-    "build": "pnpm prebuild && tsc -p tsconfig.build.json && pnpm build:post",
-    "build:prod": "pnpm prebuild && pnpm build && pnpm build:post",
+    "build": "node init && pnpm prebuild && tsc -p tsconfig.build.json && pnpm build:post",
+    "build:prod": "node init && pnpm prebuild && pnpm build && pnpm build:post",
     "format": "prettier --write \"src/**/*.ts\"",
     "precommit": "lint-staged",
-    "start": "pnpm start:dev",
-    "start:dev": "cross-env NODE_ENV=dev NOVU_EMBED_PATH=http://localhost:4701/embed.umd.min.js NOVU_API_ADDRESS=http://localhost:3000 NOVU_CLIENT_LOGIN=http://localhost:4200/auth/login CLI_SEGMENT_WRITE_KEY=GdQ594CEBj4pU6RFldDOjKJwZjxZOsIj TZ=UTC nodemon init",
-    "start:test": "cross-env NODE_ENV=test PORT=1336 TZ=UTC nodemon init",
-    "start:debug": "cross-env TZ=UTC nodemon --config nodemon-debug.json",
-    "start:prod": "cross-env TZ=UTC node dist/index.js"
+    "start": "node init && pnpm start:dev",
+    "start:dev": "node init && cross-env NODE_ENV=dev NOVU_EMBED_PATH=http://localhost:4701/embed.umd.min.js NOVU_API_ADDRESS=http://localhost:3000 NOVU_CLIENT_LOGIN=http://localhost:4200/auth/login CLI_SEGMENT_WRITE_KEY=GdQ594CEBj4pU6RFldDOjKJwZjxZOsIj TZ=UTC nodemon init",
+    "start:test": "node init && cross-env NODE_ENV=test PORT=1336 TZ=UTC nodemon init",
+    "start:debug": "node init && cross-env TZ=UTC nodemon --config nodemon-debug.json",
+    "start:prod": "node init && cross-env TZ=UTC node dist/index.js"
   },
   "author": "",
   "license": "ISC",
@@ -27,7 +27,7 @@
     "@types/inquirer": "^8.2.0",
     "@types/mocha": "9.1.1",
     "nodemon": "^2.0.15",
-    "typescript": "^4.5.5"
+    "typescript": "4.9.5"
   },
   "dependencies": {
     "@novu/shared": "^0.11.0",
@@ -44,7 +44,7 @@
     "jwt-decode": "^3.1.2",
     "open": "^8.4.0",
     "ora": "^5.4.1",
-    "ts-node": "^10.5.0",
+    "ts-node": "~10.9.1",
     "uuid": "^9.0.0"
   },
   "gitHead": "e1055f2fd2f0ec9a85d64b271c7d5824bdb381d0"

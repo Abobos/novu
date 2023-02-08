@@ -7,14 +7,14 @@
   "license": "UNLICENSED",
   "scripts": {
     "prebuild": "rimraf dist",
-    "build": "nest build",
+    "build": "node init && nest build",
     "docker:build": "docker build -f ./Dockerfile -t novu-ws ./../..",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nodemon",
-    "start:dev": "nodemon",
-    "start:test": "cross-env NODE_ENV=test TZ=UTC nodemon",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
+    "start": "node init && nodemon",
+    "start:dev": "node init && nodemon",
+    "start:test": "node init && cross-env NODE_ENV=test TZ=UTC nodemon",
+    "start:debug": "node init && nest start --debug --watch",
+    "start:prod": "node init && node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -69,10 +69,10 @@
     "prettier": "^2.1.2",
     "supertest": "^6.0.0",
     "ts-jest": "^27.0.7",
-    "ts-loader": "^8.0.8",
-    "ts-node": "^9.0.0",
+    "ts-loader": "~9.4.0",
+    "ts-node": "~10.9.1",
     "tsconfig-paths": "^3.9.0",
-    "typescript": "4.3.5"
+    "typescript": "4.9.5"
   },
   "workspaces": {
     "nohoist": [
