@@ -98,7 +98,6 @@ fabric.properties
 # Module directory
 .terraform/
 
-**/.env
 docker/.env
 .vercel
 nx-cloud.env
@@ -112,3 +111,7 @@ nx-cloud.env
 # EE Symlinked folders - we need these for the EE build
 # @TODO - find a way to remove the symlinks without breaking the build
 !enterprise/packages/**/src
+branch_structure.json
+temp_auto_push.bat
+temp_interactive_push.bat
+config.bat
