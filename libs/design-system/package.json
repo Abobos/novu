@@ -16,17 +16,17 @@
     "dist/types"
   ],
   "scripts": {
-    "start": "npm run build:watch",
+    "start": "node init && npm run build:watch",
     "prebuild": "rimraf dist",
-    "build": "npm run build:cjs && npm run build:esm && npm run build:types",
-    "build:cjs": "cross-env node_modules/.bin/tsc -p tsconfig.json",
-    "build:cjs:watch": "cross-env node_modules/.bin/tsc -w -p tsconfig.json",
-    "build:watch": "npm run build:esm:watch",
-    "build:esm": "cross-env node_modules/.bin/tsc -p tsconfig.esm.json",
-    "build:esm:watch": "cross-env node_modules/.bin/tsc -p tsconfig.esm.json -w --preserveWatchOutput",
-    "build:types": "tsc --declaration --emitDeclarationOnly --declarationMap --declarationDir dist/types -p tsconfig.json",
+    "build": "node init && npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "node init && cross-env node_modules/.bin/tsc -p tsconfig.json",
+    "build:cjs:watch": "node init && cross-env node_modules/.bin/tsc -w -p tsconfig.json",
+    "build:watch": "node init && npm run build:esm:watch",
+    "build:esm": "node init && cross-env node_modules/.bin/tsc -p tsconfig.esm.json",
+    "build:esm:watch": "node init && cross-env node_modules/.bin/tsc -p tsconfig.esm.json -w --preserveWatchOutput",
+    "build:types": "node init && tsc --declaration --emitDeclarationOnly --declarationMap --declarationDir dist/types -p tsconfig.json",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "node init && storybook build"
   },
   "dependencies": {
     "@emotion/css": "^11.10.5",

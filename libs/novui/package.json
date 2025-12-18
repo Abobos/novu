@@ -54,8 +54,8 @@
     "./styles.css": "./src/index.css"
   },
   "scripts": {
-    "dev": "pnpm build && pnpm storybook",
-    "start": "npm run build:watch",
+    "dev": "node init && pnpm build && pnpm storybook",
+    "start": "node init && npm run build:watch",
     "setup": "pnpm prepare:panda && pnpm build",
     "prepare:lib": "pnpm prepare:panda && pnpm prepare:audit",
     "prepare:panda": "pnpm panda codegen",
@@ -64,9 +64,9 @@
     "prebuild": "pnpm prepare:panda",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "build": "cross-env node_modules/.bin/tsc",
-    "build:watch": "pnpm panda --watch & cross-env node_modules/.bin/tsc -w --preserveWatchOutput",
-    "build:storybook": "pnpm panda && storybook build",
+    "build": "node init && cross-env node_modules/.bin/tsc",
+    "build:watch": "node init && pnpm panda --watch & cross-env node_modules/.bin/tsc -w --preserveWatchOutput",
+    "build:storybook": "node init && pnpm panda && storybook build",
     "storybook": "pnpm panda --watch & storybook dev -p 6006",
     "studio": "pnpm panda studio",
     "audit-components": "pnpm react-scanner -c './react-scanner.config.js'"

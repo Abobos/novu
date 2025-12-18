@@ -4,15 +4,15 @@
   "private": true,
   "main": "dist/index.js",
   "scripts": {
-    "start": "npm run build:watch",
-    "build": "node ./check-ee.mjs",
-    "build:esm": "node_modules/.bin/tsc -p tsconfig.json",
-    "build:watch": "node_modules/.bin/tsc -w -p tsconfig.json",
+    "start": "node init && npm run build:watch",
+    "build": "node init && node ./check-ee.mjs",
+    "build:esm": "node init && node_modules/.bin/tsc -p tsconfig.json",
+    "build:watch": "node init && node_modules/.bin/tsc -w -p tsconfig.json",
     "test": "echo 'skip test in the ci'",
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "test-ee": "cross-env TS_NODE_COMPILER_OPTIONS='{\"strictNullChecks\": false}' NODE_ENV=test mocha --timeout 10000 --require ts-node/register --exit --file tests/setup.ts src/**/**/*.spec.ts",
-    "start:proxy": "ngrok http http://localhost:3000"
+    "start:proxy": "node init && ngrok http http://localhost:3000"
   },
   "dependencies": {
     "@date-fns/utc": "^2.1.0",
